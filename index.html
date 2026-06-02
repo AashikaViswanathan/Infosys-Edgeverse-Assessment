@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maintain Role Level Access Control</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="logo-box">Logo</div>
+
+    <nav class="side-nav">
+      <button class="nav-item active">›</button>
+      <button class="nav-item">▣</button>
+      <button class="nav-item">▤</button>
+      <button class="nav-item">＋</button>
+      <button class="nav-item">⚙</button>
+      <button class="nav-item">◎</button>
+    </nav>
+  </aside>
+
+  <main class="page">
+    <header class="topbar">
+      <div class="top-left">
+        <select class="category-select">
+          <option>Category</option>
+        </select>
+
+        <div class="global-search">
+          <input type="text" placeholder="Search" />
+          <span>⌕</span>
+        </div>
+      </div>
+
+      <div class="top-icons">
+        <span>♧</span>
+        <span class="user-icon">◎</span>
+      </div>
+    </header>
+
+    <section class="content-wrapper">
+      <div class="breadcrumb">Home › Admin › Access Control</div>
+
+      <section class="main-card">
+        <h1>Maintain Role Level Access Control</h1>
+
+        <div class="filter-card">
+          <h3>Search Criteria</h3>
+
+          <div class="filter-grid">
+            <div class="form-group">
+              <label>Role <span>*</span></label>
+              <div class="input-with-icon">
+                <input type="text" id="role" value="Branch Manager" />
+                <button>⌕</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Access Control Type <span>*</span></label>
+              <select id="accessType">
+                <option>Field Level</option>
+                <option>Page Level</option>
+                <option>Button Level</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Case Category</label>
+              <div class="chip-select">
+                <span class="chip">NRI <button>x</button></span>
+                <span class="chip">Corporate <button>x</button></span>
+                <span class="arrow">⌄</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Case Sub-category</label>
+              <div class="chip-select short">
+                <span class="chip">Address Update <button>x</button></span>
+                <span class="chip">Stop Check <button>x</button></span>
+                <span class="arrow">⌄</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-clear" id="clearBtn">Clear</button>
+            <button class="btn-search" id="searchBtn">Search</button>
+          </div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-illustration">
+            <div class="doc doc-left"></div>
+            <div class="doc doc-right"></div>
+            <div class="screen"></div>
+            <div class="lens">◎</div>
+          </div>
+        </div>
+
+        <section class="table-section hidden" id="tableSection">
+          <div class="table-title-row">
+            <h2>Access Controls</h2>
+            <button class="filter-icon">⌯</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Case Category</th>
+                  <th>Case Sub-category</th>
+                  <th>Field Name</th>
+                  <th>Access Type</th>
+                  <th>Masking Preview</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="accessTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
